@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBabyOwner(bid) {
+      return isSignedIn() && get(/databases/$(database)/documents/babies/$(bid)).data.userId == request.auth.uid;
+    }
+
+    // Baby Profile
+    match /babies/{babyId} {
+      function isValidBaby(data) {
+        return data.name is string && data.name.size() > 0 && data.name.size() <= 100
+          && data.dob is timestamp
+          && data.gender in ['boy', 'girl']
+          && data.userId == request.auth.uid;
+      }
+
+      allow create: if isSignedIn() && isValidId(babyId) && isValidBaby(incoming());
+      allow get, list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && isOwner(existing().userId) 
+        && (incoming().diff(existing()).affectedKeys().hasOnly(['name', 'dob', 'gender']) || incoming().userId == existing().userId)
+        && (incoming().userId == null || incoming().userId == existing().userId);
+      allow delete: if isSignedIn() && isOwner(existing().userId);
+
+      // Weight Records
+      match /weightRecords/{recordId} {
+        function isValidWeight(data) {
+          return data.babyId == babyId
+            && data.weight is number && data.weight > 0 && data.weight < 50
+            && data.date is timestamp
+            && data.userId == request.auth.uid;
+        }
+
+        allow create: if isBabyOwner(babyId) && isValidWeight(incoming());
+        allow get, list: if isBabyOwner(babyId);
+        allow update, delete: if isBabyOwner(babyId);
+      }
+
+      // Milestones
+      match /milestones/{milestoneId} {
+        allow get, list: if isBabyOwner(babyId);
+        allow create, update, delete: if isBabyOwner(babyId);
+      }
+
+      // Vaccinations
+      match /vaccinations/{vaccineId} {
+        function isValidVaccine(data) {
+          return data.babyId == babyId
+            && data.type is string && data.type.size() > 0
+            && data.dueDate is timestamp
+            && (data.status == null || data.status in ['pending', 'completed'])
+            && data.userId == request.auth.uid;
+        }
+
+        allow create: if isBabyOwner(babyId) && isValidVaccine(incoming());
+        allow get, list: if isBabyOwner(babyId);
+        allow update: if isBabyOwner(babyId) && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+          && incoming().status in ['pending', 'completed']
+        );
+        allow delete: if isBabyOwner(babyId);
+      }
+    }
+  }
+}

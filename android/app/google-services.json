@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "260341024496",
+    "project_id": "shishusneh-3ab2c",
+    "storage_bucket": "shishusneh-3ab2c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:260341024496:android:d4754aa5fc1777ca96e435",
+        "android_client_info": {
+          "package_name": "com.shishusneh.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "260341024496-hmiqbpr5152o92435u9uq7n9plb92684.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shishusneh.app",
+            "certificate_hash": "d0b948b5bef44f5c20250112aa32b9042404c6ff"
+          }
+        },
+        {
+          "client_id": "260341024496-j0dmvvi68opg9bhb1h97740m7v49oer6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUN1MHIcP929mJJaTMMLCu96wVy5d8Mk8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "260341024496-j0dmvvi68opg9bhb1h97740m7v49oer6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

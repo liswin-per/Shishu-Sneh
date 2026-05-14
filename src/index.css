@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Primary Theme Colors */
+  --color-brand-blue-bg: #F4F9FF;
+  --color-brand-blue-accent: #2196F3;
+  --color-brand-blue-soft: #E3F2FD;
+  --color-brand-pink-bg: #FCE4EC;
+  --color-brand-pink-accent: #F06292;
+  --color-brand-green-bg: #E8F5E9;
+  --color-brand-green-accent: #4CAF50;
+  
+  --color-text-main: #2D3436;
+  --color-text-muted: #7B8A8E;
+  --color-border-soft: #E1E8ED;
+}

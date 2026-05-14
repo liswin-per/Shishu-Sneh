@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "baby": {
+      "title": "Baby Profile",
+      "description": "Basic details of the baby",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Baby's name" },
+        "dob": { "type": "string", "format": "date-time", "description": "Date of Birth" },
+        "gender": { "type": "string", "enum": ["boy", "girl"], "description": "Baby's gender" },
+        "userId": { "type": "string", "description": "Owner ID" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "dob", "userId"]
+    },
+    "weightRecord": {
+      "title": "Weight Record",
+      "description": "Weight entry for growth tracking",
+      "type": "object",
+      "properties": {
+        "babyId": { "type": "string", "description": "Reference to baby" },
+        "weight": { "type": "number", "description": "Weight in kg" },
+        "date": { "type": "string", "format": "date-time", "description": "Date of measurement" },
+        "userId": { "type": "string" }
+      },
+      "required": ["babyId", "weight", "date", "userId"]
+    },
+    "vaccination": {
+      "title": "Vaccination Record",
+      "description": "Vaccination milestone",
+      "type": "object",
+      "properties": {
+        "babyId": { "type": "string" },
+        "type": { "type": "string", "description": "Vaccine name (e.g., BCG, DPT1)" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "userId": { "type": "string" }
+      },
+      "required": ["babyId", "type", "dueDate", "status", "userId"]
+    },
+    "milestone": {
+      "title": "Development Milestone",
+      "description": "A developmental landmark hit by the baby",
+      "type": "object",
+      "properties": {
+        "achieved": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["achieved"]
+    }
+  },
+  "firestore": {
+    "/babies/{babyId}": {
+      "schema": "baby",
+      "description": "Collection of baby profiles"
+    },
+    "/babies/{babyId}/weightRecords/{recordId}": {
+      "schema": "weightRecord",
+      "description": "Sub-collection of weight entries for a specific baby"
+    },
+    "/babies/{babyId}/vaccinations/{vaccineId}": {
+      "schema": "vaccination",
+      "description": "Sub-collection of vaccinations for a specific baby"
+    },
+    "/babies/{babyId}/milestones/{milestoneId}": {
+      "schema": "milestone",
+      "description": "Sub-collection of development milestones"
+    }
+  }
+}
